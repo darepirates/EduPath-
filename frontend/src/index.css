@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fonts */
+@layer base {
+	:root {
+		--bg-start: #0D0D0D;
+		--bg-end: #1A1A1A;
+	}
+	html, body, #root { height: 100%; }
+	body {
+		@apply font-body text-text-primary;
+		background: radial-gradient(1000px 600px at 10% -20%, rgba(30,144,255,0.12), transparent 60%),
+			linear-gradient(180deg, var(--bg-start), var(--bg-end));
+	}
+	h1, h2, h3, h4 { @apply font-head; }
+}
+
+/* Glass and neumorphic helpers */
+@layer utilities {
+	.glass {
+		@apply bg-white/5 border border-white/10 backdrop-blur-sm;
+	}
+	.glass-strong {
+		@apply bg-white/10 border border-white/15 backdrop-blur;
+	}
+	.neon-text { text-shadow: 0 0 12px rgba(30,144,255,0.6); }
+	.neon-ring { box-shadow: 0 0 0 2px rgba(255,255,255,0.06), 0 0 24px rgba(30,144,255,0.35) inset; }
+}
+
+
